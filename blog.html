@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — StreamPass</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-icon">▶</div>
+      <span class="brand-stream">STREAM</span><span class="brand-pass">PASS</span>
+    </a>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button class="btn-theme" onclick="toggleTheme()"><i class="fas fa-sun"></i></button>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <i class="fas fa-bars" style="color:var(--text-primary)"></i>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#platforms"><i class="fas fa-play me-1"></i>Plateformes</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle me-1"></i>À propos</a></li>
+        <li class="nav-item"><a class="nav-link active" href="blog.html"><i class="fas fa-newspaper me-1"></i>Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn-theme d-none d-lg-flex" onclick="toggleTheme()"><i class="fas fa-sun"></i></button>
+        <a href="index.html#streampass" class="btn-subscribe-nav nav-link" id="navSubscribeBtn">
+          <i class="fas fa-bolt"></i> StreamPass
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container position-relative text-center">
+    <div class="section-tag justify-content-center">📰 Actualités streaming</div>
+    <h1 class="section-title" style="font-size:clamp(3rem,7vw,6rem)">
+      LE BLOG<br><span style="color:var(--accent-primary)">STREAMPASS</span>
+    </h1>
+    <p style="color:var(--text-secondary); font-size:1.05rem; max-width:500px; margin:20px auto 0; line-height:1.8">
+      Actualités, comparatifs, guides et conseils pour tout savoir sur le monde du streaming.
+    </p>
+    <!-- Blog Search -->
+    <div style="max-width:500px; margin:32px auto 0; position:relative">
+      <i class="fas fa-search" style="position:absolute; left:18px; top:50%; transform:translateY(-50%); color:var(--text-muted)"></i>
+      <input type="text" id="blogSearch" placeholder="Rechercher un article..." 
+             style="width:100%;background:var(--bg-card);border:1.5px solid var(--border-color);border-radius:50px;padding:14px 20px 14px 48px;color:var(--text-primary);font-family:var(--font-body);font-size:0.95rem;outline:none;transition:var(--transition)"
+             onfocus="this.style.borderColor='var(--accent-primary)'"
+             onblur="this.style.borderColor='var(--border-color)'"
+             oninput="filterBlogPosts(this.value)">
+    </div>
+  </div>
+</section>
+
+<!-- BLOG CATEGORIES -->
+<div class="container">
+  <div style="padding: 20px 0 40px; display:flex; gap:10px; flex-wrap:wrap">
+    <button class="filter-tab active" data-cat="all" onclick="filterByCategory(this,'all')">
+      <i class="fas fa-border-all"></i> Tous
+    </button>
+    <button class="filter-tab" data-cat="actu" onclick="filterByCategory(this,'actu')">
+      <i class="fas fa-bolt"></i> Actualités
+    </button>
+    <button class="filter-tab" data-cat="guide" onclick="filterByCategory(this,'guide')">
+      <i class="fas fa-book"></i> Guides
+    </button>
+    <button class="filter-tab" data-cat="comparatif" onclick="filterByCategory(this,'comparatif')">
+      <i class="fas fa-balance-scale"></i> Comparatifs
+    </button>
+    <button class="filter-tab" data-cat="tech" onclick="filterByCategory(this,'tech')">
+      <i class="fas fa-microchip"></i> Tech
+    </button>
+  </div>
+</div>
+
+<!-- FEATURED ARTICLE -->
+<section style="padding:0 0 60px">
+  <div class="container">
+    <div class="blog-card" id="featuredPost" style="flex-direction:row; display:flex; max-height:340px" data-cat="actu">
+      <div class="blog-img" style="width:50%; height:auto; max-height:340px; flex-shrink:0">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#141414,#8b0000);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px">
+          <span style="font-size:5rem"><img src="mp.jpeg"></span>
+          <span style="font-family:var(--font-display);font-size:1.5rem;letter-spacing:2px;opacity:0.5">FEATURED</span>
+        </div>
+        <span class="blog-cat" style="bottom:auto;top:12px">🔥 À LA UNE</span>
+      </div>
+      <div class="blog-body" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="blog-meta">
+          <span><i class="fas fa-calendar me-1"></i> 28 Mars 2026</span>
+          <span><i class="fas fa-clock me-1"></i> 8 min de lecture</span>
+          <span><i class="fas fa-eye me-1"></i> 24 500 vues</span>
+        </div>
+        <h2 class="blog-title" style="-webkit-line-clamp:3; font-size:1.4rem">
+          Netflix vs Disney+ vs Prime Video en 2026 : Quelle plateforme vaut vraiment le prix de son abonnement ?
+        </h2>
+        <p class="blog-excerpt">
+          Le marché du streaming a radicalement changé en 2026. Les prix ont augmenté, les contenus exclusifs se multiplient et la concurrence s'intensifie. Nous avons analysé en profondeur chaque plateforme pour vous aider à faire le meilleur choix...
+        </p>
+        <div class="blog-footer">
+          <div class="blog-author">
+            <div class="author-avatar">A</div>
+            <div class="author-name">Alexandre D.</div>
+          </div>
+          <button class="btn-read" onclick="showToast('📖 Article en cours de chargement...','info')">
+            Lire l'article <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG GRID -->
+<section style="padding:0 0 80px">
+  <div class="container">
+    <div class="row g-4" id="blogGrid">
+      
+      <!-- Article 1 -->
+      <div class="col-md-6 col-lg-4 blog-post-card reveal" data-cat="comparatif" data-title="Netflix contre Amazon">
+        <div class="blog-card">
+          <div class="blog-img">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#141414,#001a2e);display:flex;align-items:center;justify-content:center;font-size:3rem"><img src="tr.jpeg"></div>
+            <span class="blog-cat">Comparatif</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar me-1"></i> 25 Mars 2026</span>
+              <span><i class="fas fa-clock me-1"></i> 6 min</span>
+            </div>
+            <h3 class="blog-title">Netflix vs Prime Video : Le comparatif ultime 2025</h3>
+            <p class="blog-excerpt">Deux géants, deux philosophies différentes. Netflix mise tout sur le volume et les originaux, Amazon sur la diversité. Qui gagne en 2025 ?</p>
+            <div class="blog-footer">
+              <div class="blog-author">
+                <div class="author-avatar">S</div>
+                <div class="author-name">Sophie M.</div>
+              </div>
+              <button class="btn-read" onclick="showToast('📖 Ouverture de l\'article...','info')">
+                Lire <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 2 -->
+      <div class="col-md-6 col-lg-4 blog-post-card reveal reveal-delay-1" data-cat="guide" data-title="économiser streaming abonnements">
+        <div class="blog-card">
+          <div class="blog-img">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#001428,#0a1500);display:flex;align-items:center;justify-content:center;font-size:3rem"><img src="ty.jpeg"></div>
+            <span class="blog-cat">Guide</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar me-1"></i> 22 Mars 2026</span>
+              <span><i class="fas fa-clock me-1"></i> 5 min</span>
+            </div>
+            <h3 class="blog-title">10 astuces pour économiser sur vos abonnements streaming</h3>
+            <p class="blog-excerpt">Bundle, période d'essai, partage de compte... On vous révèle toutes les astuces légales pour payer moins cher votre streaming chaque mois.</p>
+            <div class="blog-footer">
+              <div class="blog-author">
+                <div class="author-avatar">K</div>
+                <div class="author-name">Karim B.</div>
+              </div>
+              <button class="btn-read" onclick="showToast('📖 Ouverture de l\'article...','info')">
+                Lire <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 3 -->
+      <div class="col-md-6 col-lg-4 blog-post-card reveal reveal-delay-2" data-cat="actu" data-title="Disney Marvel Star Wars 2025">
+        <div class="blog-card">
+          <div class="blog-img">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#0b1120,#001f5e);display:flex;align-items:center;justify-content:center;font-size:3rem"><img src="gh.jpeg"></div>
+            <span class="blog-cat">Actualité</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar me-1"></i> 20 Mars 2026</span>
+              <span><i class="fas fa-clock me-1"></i> 4 min</span>
+            </div>
+            <h3 class="blog-title">Disney+ : Les 20 séries Marvel et Star Wars à ne pas rater en 2026</h3>
+            <p class="blog-excerpt">Disney+ prépare une année explosive avec des nouvelles séries Marvel, des suites attendues de Star Wars et des films Pixar en exclusivité mondiale.</p>
+            <div class="blog-footer">
+              <div class="blog-author">
+                <div class="author-avatar">L</div>
+                <div class="author-name">Laura P.</div>
+              </div>
+              <button class="btn-read" onclick="showToast('📖 Ouverture de l\'article...','info')">
+                Lire <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 4 -->
+      <div class="col-md-6 col-lg-4 blog-post-card reveal" data-cat="tech" data-title="4K HDR Dolby technologie streaming">
+        <div class="blog-card">
+          <div class="blog-img">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0814,#140a28);display:flex;align-items:center;justify-content:center;font-size:3rem"><img src="f.jpeg"></div>
+            <span class="blog-cat">Tech</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar me-1"></i> 18 Mars 2026</span>
+              <span><i class="fas fa-clock me-1"></i> 7 min</span>
+            </div>
+            <h3 class="blog-title">4K, HDR, Dolby Atmos : Le guide complet pour optimiser votre qualité vidéo</h3>
+            <p class="blog-excerpt">Codec AV1, HDR10+, Dolby Vision... La technologie du streaming évolue à vitesse grand V. On vous explique tout pour profiter de la meilleure qualité possible.</p>
+            <div class="blog-footer">
+              <div class="blog-author">
+                <div class="author-avatar" style="background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary))">M</div>
+                <div class="author-name">Marcus T.</div>
+              </div>
+              <button class="btn-read" onclick="showToast('📖 Ouverture de l\'article...','info')">
+                Lire <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 5 -->
+      <div class="col-md-6 col-lg-4 blog-post-card reveal reveal-delay-1" data-cat="guide" data-title="anime crunchyroll guide débutant">
+        <div class="blog-card">
+          <div class="blog-img">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a0800,#2a0000);display:flex;align-items:center;justify-content:center;font-size:3rem"><img src="b.jpeg"></div>
+            <span class="blog-cat">Guide</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar me-1"></i> 15 Mars 2026</span>
+              <span><i class="fas fa-clock me-1"></i> 10 min</span>
+            </div>
+            <h3 class="blog-title">Débuter dans l'anime en 2026 : Le guide ultime pour les novices</h3>
+            <p class="blog-excerpt">Naruto, One Piece, Demon Slayer... Par où commencer quand on découvre l'anime ? Notre guide complet avec les 50 séries incontournables pour tous les goûts.</p>
+            <div class="blog-footer">
+              <div class="blog-author">
+                <div class="author-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">N</div>
+                <div class="author-name">Nadia K.</div>
+              </div>
+              <button class="btn-read" onclick="showToast('📖 Ouverture de l\'article...','info')">
+                Lire <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 6 -->
+      <div class="col-md-6 col-lg-4 blog-post-card reveal reveal-delay-2" data-cat="actu" data-title="HBO Max série prestige Game Thrones">
+        <div class="blog-card">
+          <div class="blog-img">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0014,#1a0050);display:flex;align-items:center;justify-content:center;font-size:3rem"><img src="v.jpeg"></div>
+            <span class="blog-cat">Actualité</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar me-1"></i> 12 Mars 2026</span>
+              <span><i class="fas fa-clock me-1"></i> 5 min</span>
+            </div>
+            <h3 class="blog-title">Max 2026 : Les nouvelles séries qui vont tout déchirer cette année</h3>
+            <p class="blog-excerpt">Après le triomphe de House of Dragon et The Last of Us, HBO Max frappe encore très fort avec un lineup 2025 qui promet d'être historique. Voici ce qui arrive.</p>
+            <div class="blog-footer">
+              <div class="blog-author">
+                <div class="author-avatar">A</div>
+                <div class="author-name">Alexandre D.</div>
+              </div>
+              <button class="btn-read" onclick="showToast('📖 Ouverture de l\'article...','info')">
+                Lire <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 7 -->
+      <div class="col-md-6 col-lg-4 blog-post-card reveal" data-cat="comparatif" data-title="gratuit payant streaming">
+        <div class="blog-card">
+          <div class="blog-img">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#001a00,#001428);display:flex;align-items:center;justify-content:center;font-size:3rem"><img src="l.jpeg"></div>
+            <span class="blog-cat">Comparatif</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar me-1"></i> 10 Mars 2025</span>
+              <span><i class="fas fa-clock me-1"></i> 6 min</span>
+            </div>
+            <h3 class="blog-title">Les meilleures plateformes de streaming gratuites en 2026</h3>
+            <p class="blog-excerpt">Pluto TV, Tubi, Arte.tv, France.tv... Le streaming gratuit s'est considérablement amélioré. Panorama complet des meilleures options sans débourser un centime.</p>
+            <div class="blog-footer">
+              <div class="blog-author">
+                <div class="author-avatar" style="background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple))">S</div>
+                <div class="author-name">Sophie M.</div>
+              </div>
+              <button class="btn-read" onclick="showToast('📖 Ouverture de l\'article...','info')">
+                Lire <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 8 -->
+      <div class="col-md-6 col-lg-4 blog-post-card reveal reveal-delay-1" data-cat="tech" data-title="IA intelligence artificielle recommandation streaming">
+        <div class="blog-card">
+          <div class="blog-img">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#001014,#001a28);display:flex;align-items:center;justify-content:center;font-size:3rem"><img src="j.jpeg"></div>
+            <span class="blog-cat">Tech</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar me-1"></i> 8 Mars 2026</span>
+              <span><i class="fas fa-clock me-1"></i> 8 min</span>
+            </div>
+            <h3 class="blog-title">Comment l'IA révolutionne vos recommandations sur Netflix et Disney+</h3>
+            <p class="blog-excerpt">Les algorithmes de recommandation des plateformes sont devenus d'une précision déconcertante. On décortique la technologie derrière cette magie du "vous aimerez aussi".</p>
+            <div class="blog-footer">
+              <div class="blog-author">
+                <div class="author-avatar" style="background:linear-gradient(135deg,var(--accent-gold),var(--accent-secondary))">K</div>
+                <div class="author-name">Karim B.</div>
+              </div>
+              <button class="btn-read" onclick="showToast('📖 Ouverture de l\'article...','info')">
+                Lire <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 9 -->
+      <div class="col-md-6 col-lg-4 blog-post-card reveal reveal-delay-2" data-cat="guide" data-title="famille enfants contrôle parental streaming">
+        <div class="blog-card">
+          <div class="blog-img">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a1500,#1a1000);display:flex;align-items:center;justify-content:center;font-size:3rem"><img src="4.jpeg"></div>
+            <span class="blog-cat">Guide</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar me-1"></i> 5 Mars 2025</span>
+              <span><i class="fas fa-clock me-1"></i> 5 min</span>
+            </div>
+            <h3 class="blog-title">Streaming en famille : Le guide complet du contrôle parental en 2026</h3>
+            <p class="blog-excerpt">Comment protéger vos enfants tout en leur offrant la meilleure expérience ? Configuration du contrôle parental sur Netflix, Disney+, Prime et tous les autres.</p>
+            <div class="blog-footer">
+              <div class="blog-author">
+                <div class="author-avatar" style="background:linear-gradient(135deg,#10b981,var(--accent-blue))">L</div>
+                <div class="author-name">Laura P.</div>
+              </div>
+              <button class="btn-read" onclick="showToast('📖 Ouverture de l\'article...','info')">
+                Lire <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- End blogGrid -->
+
+    <div id="noBlogResults" style="display:none" class="text-center" style="padding:60px 0">
+      <i class="fas fa-search" style="font-size:3rem; color:var(--text-muted); display:block; margin-bottom:16px"></i>
+      <h5 style="color:var(--text-muted)">Aucun article trouvé</h5>
+    </div>
+
+    <!-- Load More -->
+    <div class="text-center mt-5">
+      <button class="btn-outline-stream" onclick="showToast('📰 Chargement de plus d\'articles...','info')">
+        <i class="fas fa-plus"></i> Charger plus d'articles
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section style="padding:60px 0 80px; background:var(--bg-secondary)">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 text-center">
+        <div class="section-tag justify-content-center">📬 Newsletter</div>
+        <h2 class="section-title" style="font-size:clamp(2rem,4vw,3rem)">NE RATEZ RIEN !</h2>
+        <p style="color:var(--text-secondary); font-size:1rem; margin-top:12px; margin-bottom:32px">
+          Recevez chaque semaine nos meilleurs articles et les actualités streaming directement dans votre boîte mail.
+        </p>
+        <div style="display:flex; gap:10px; max-width:420px; margin:0 auto">
+          <input type="email" placeholder="votre@email.com"
+                 style="flex:1;background:var(--bg-card);border:1.5px solid var(--border-color);border-radius:8px;padding:14px 18px;color:var(--text-primary);font-family:var(--font-body);outline:none;font-size:0.95rem"
+                 onfocus="this.style.borderColor='var(--accent-primary)'"
+                 onblur="this.style.borderColor='var(--border-color)'">
+          <button class="btn-stream" onclick="showToast('📧 Inscription réussie ! Bienvenue dans la newsletter StreamPass.','success')">
+            S'inscrire
+          </button>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.8rem; margin-top:12px">
+          <i class="fas fa-shield-alt me-1"></i> Pas de spam. Désinscription en 1 clic.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand"><span>STREAM</span>PASS</div>
+        <p class="footer-desc">La plateforme qui réunit tous vos services de streaming en un seul endroit.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Navigation</h6>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> À propos</a></li>
+          <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Catégories</h6>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Actualités</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Guides</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Comparatifs</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Tech</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading">Newsletter</h6>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:16px">Restez informé des dernières actualités.</p>
+        <div style="display:flex;gap:8px">
+          <input type="email" placeholder="votre@email.com" style="flex:1;background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:12px 16px;color:var(--text-primary);font-family:var(--font-body);outline:none;font-size:0.9rem">
+          <button class="btn-stream" onclick="showToast('📧 Inscription réussie !','success')" style="padding:12px 16px">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 StreamPass. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+function filterBlogPosts(query) {
+  const posts = document.querySelectorAll('.blog-post-card');
+  const noResults = document.getElementById('noBlogResults');
+  let visible = 0;
+  
+  posts.forEach(post => {
+    const title = post.dataset.title || '';
+    const text = post.textContent.toLowerCase();
+    const match = !query || text.includes(query.toLowerCase()) || title.toLowerCase().includes(query.toLowerCase());
+    post.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  
+  noResults.style.display = visible === 0 ? 'block' : 'none';
+}
+
+function filterByCategory(btn, cat) {
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const posts = document.querySelectorAll('.blog-post-card');
+  const featured = document.getElementById('featuredPost');
+  let visible = 0;
+  
+  posts.forEach(post => {
+    const match = cat === 'all' || post.dataset.cat === cat;
+    post.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  
+  if (featured) featured.style.display = (cat === 'all' || featured.dataset.cat === cat) ? '' : 'none';
+}
+</script>
+
+</body>
+</html>

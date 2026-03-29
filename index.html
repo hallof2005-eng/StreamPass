@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamPass — Tous tes films & séries, un seul abonnement</title>
+  <meta name="description" content="StreamPass regroupe toutes les plateformes de streaming en un seul abonnement. Netflix, Disney+, Prime Video et plus encore.">
+  
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-logo"><span>STREAM</span>PASS</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0; font-family: var(--font-mono);">Chargement des plateformes...</p>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-icon">▶</div>
+      <span class="brand-stream">STREAM</span><span class="brand-pass">PASS</span>
+    </a>
+
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button class="btn-theme" id="themeToggle" onclick="toggleTheme()" aria-label="Changer le thème">
+        <i class="fas fa-sun"></i>
+      </button>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-label="Menu">
+        <i class="fas fa-bars" style="color: var(--text-primary)"></i>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html" data-page="index.html"><i class="fas fa-home me-1"></i>Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="#platforms" data-page=""><i class="fas fa-play me-1"></i>Plateformes</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html" data-page="about.html"><i class="fas fa-info-circle me-1"></i>À propos</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html" data-page="blog.html"><i class="fas fa-newspaper me-1"></i>Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html" data-page="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn-theme d-none d-lg-flex" id="themeToggle" onclick="toggleTheme()" aria-label="Changer le thème">
+          <i class="fas fa-sun"></i>
+        </button>
+        <a href="#streampass" class="btn-subscribe-nav nav-link" id="navSubscribeBtn">
+          <i class="fas fa-bolt"></i> StreamPass
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fas fa-bolt"></i>
+            <span>Nouveau · StreamPass 2025</span>
+          </div>
+          <h1 class="hero-title">
+            TOUS TES<br>
+            <span class="highlight">FILMS &</span><br>
+            SÉRIES,<br>
+            UN SEUL<br>
+            <span class="highlight">ABONNEMENT</span>
+          </h1>
+          <p class="hero-subtitle">
+            Accède à toutes les plateformes de streaming mondiales depuis une seule interface. Netflix, Disney+, HBO Max et bien plus — simplifiés, unifiés.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <button class="btn-stream" onclick="document.getElementById('streampass').scrollIntoView({behavior:'smooth'})">
+              <i class="fas fa-play"></i> Commencer gratuitement
+            </button>
+            <button class="btn-outline-stream" onclick="document.getElementById('platforms').scrollIntoView({behavior:'smooth'})">
+              <i class="fas fa-th-large"></i> Explorer les plateformes
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number"><span class="counter-animate" data-target="18">0</span><span>+</span></div>
+              <div class="stat-label">Plateformes</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number"><span class="counter-animate" data-target="50000">0</span><span>+</span></div>
+              <div class="stat-label">Contenus</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number"><span class="counter-animate" data-target="2">0</span><span>M+</span></div>
+              <div class="stat-label">Abonnés</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="hero-image-grid">
+          <div class="hero-card-preview">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#141414,#8b0000);display:flex;align-items:center;justify-content:center;">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Netflix_2015_logo.svg/400px-Netflix_2015_logo.svg.png" style="max-width:100px;filter:brightness(1.2)" alt="Netflix">
+            </div>
+            <div class="hero-card-overlay"><span class="hero-card-platform">NETFLIX</span></div>
+          </div>
+          <div class="hero-card-preview">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#0b1120,#001f5e);display:flex;align-items:center;justify-content:center;">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/400px-Disney%2B_logo.svg.png" style="max-width:100px" alt="Disney+">
+            </div>
+            <div class="hero-card-overlay"><span class="hero-card-platform">DISNEY+</span></div>
+          </div>
+          <div class="hero-card-preview">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0a14,#001a2e);display:flex;align-items:center;justify-content:center;">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Amazon_Prime_Video_logo.svg/400px-Amazon_Prime_Video_logo.svg.png" style="max-width:110px" alt="Prime">
+            </div>
+            <div class="hero-card-overlay"><span class="hero-card-platform">PRIME VIDEO</span></div>
+          </div>
+          <div class="hero-card-preview">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0014,#1a0050);display:flex;align-items:center;justify-content:center;">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/HBO_Max_Logo.svg/400px-HBO_Max_Logo.svg.png" style="max-width:100px" alt="HBO Max">
+            </div>
+            <div class="hero-card-overlay"><span class="hero-card-platform">HBO MAX</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH & FILTER SECTION -->
+<section class="search-section" id="platforms">
+  <div class="container">
+    <div class="search-container">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" class="search-input" id="searchInput" 
+             placeholder="Rechercher une plateforme, un genre, un film..." autocomplete="off">
+      <button class="search-clear" id="searchClear" aria-label="Effacer">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="search-suggestions" id="searchSuggestions"></div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="filter-section">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">
+          <i class="fas fa-border-all"></i> Tous
+        </button>
+        <button class="filter-tab" data-filter="paid">
+          <i class="fas fa-crown"></i> Payants
+        </button>
+        <button class="filter-tab" data-filter="free">
+          <i class="fas fa-gift"></i> Gratuits
+        </button>
+        <button class="filter-tab" data-filter="freemium">
+          <i class="fas fa-star-half-alt"></i> Freemium
+        </button>
+      </div>
+      <div style="color: var(--text-muted); font-size: 0.85rem;">
+        <i class="fas fa-layer-group me-2"></i>
+        <span id="platformCount">18</span> plateforme(s) trouvée(s)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLATFORMS GRID -->
+<section class="platforms-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">🎬 Catalogue</div>
+      <h2 class="section-title">TOUTES LES PLATEFORMES</h2>
+      <p class="section-subtitle">Découvrez et gérez vos services de streaming préférés au même endroit.</p>
+    </div>
+
+    <div class="row" id="platformsGrid">
+      <!-- Dynamically rendered by JS -->
+    </div>
+    
+    <div id="noResults" class="no-results" style="display:none">
+      <i class="fas fa-search-minus"></i>
+      <h4>Aucune plateforme trouvée</h4>
+      <p>Essayez un autre terme de recherche</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAVORITES SECTION -->
+<section class="favorites-section" id="favoritesSection">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">❤️ Mes favoris</div>
+      <h2 class="section-title">MES PLATEFORMES <span style="color:var(--accent-primary)">FAVORITES</span></h2>
+      <p class="section-subtitle">
+        <span id="favCount">0</span> plateforme(s) dans vos favoris
+      </p>
+    </div>
+    <div id="emptyFavorites" class="empty-favorites">
+      <i class="far fa-heart"></i>
+      <h5>Aucun favori pour l'instant</h5>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Cliquez sur "Favoris" sur une carte de plateforme pour l'ajouter ici.</p>
+    </div>
+    <div class="row" id="favoritesGrid"></div>
+  </div>
+</section>
+
+<!-- ANNOUNCEMENTS CAROUSEL -->
+<section class="announcements-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">📢 Annonces</div>
+      <h2 class="section-title">OFFRES <span style="color:var(--accent-primary)">LIMITÉES</span></h2>
+      <p class="section-subtitle">Profitez de nos promotions exclusives — durée limitée !</p>
+    </div>
+
+    <div id="announcementsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#announcementsCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#announcementsCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#announcementsCarousel" data-bs-slide-to="2"></button>
+      </div>
+      
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="announce-slide">
+            <div class="announce-bg" style="background: linear-gradient(135deg, #1a0000 0%, #0a0010 50%, #000a1a 100%)"></div>
+            <div class="announce-overlay" style="background: linear-gradient(90deg, rgba(229,9,20,0.3), transparent)"></div>
+            <div class="announce-content">
+              <div class="announce-tag">
+                <i class="fas fa-fire"></i> Offre Flash
+              </div>
+              <h3 class="announce-title">3 MOIS OFFERTS<br>SUR STREAMPASS+</h3>
+              <p class="announce-desc">Abonnez-vous maintenant et recevez 3 mois gratuits. Accès illimité à toutes les plateformes.</p>
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+                <button class="btn-stream" onclick="document.getElementById('streampass').scrollIntoView({behavior:'smooth'})">
+                  <i class="fas fa-bolt"></i> Profiter de l'offre
+                </button>
+                <div class="announce-timer">
+                  <i class="fas fa-clock"></i>
+                  Se termine dans : <span class="countdown" data-seconds="86400">24:00:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="announce-slide">
+            <div class="announce-bg" style="background: linear-gradient(135deg, #000528 0%, #0b1120 50%, #001430 100%)"></div>
+            <div class="announce-overlay" style="background: linear-gradient(90deg, rgba(0,100,200,0.3), transparent)"></div>
+            <div class="announce-content">
+              <div class="announce-tag">
+                <i class="fas fa-star"></i> Nouveau
+              </div>
+              <h3 class="announce-title">DISNEY+ &<br>NETFLIX BUNDLE</h3>
+              <p class="announce-desc">Profitez du meilleur des deux mondes. Bundle exclusif StreamPass à -40% pour les nouveaux abonnés.</p>
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+                <button class="btn-stream" onclick="document.getElementById('streampass').scrollIntoView({behavior:'smooth'})">
+                  <i class="fas fa-check"></i> Découvrir le bundle
+                </button>
+                <div class="announce-timer">
+                  <i class="fas fa-clock"></i>
+                  Expire dans : <span class="countdown" data-seconds="172800">48:00:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <div class="announce-slide">
+            <div class="announce-bg" style="background: linear-gradient(135deg, #0a1500 0%, #001a00 50%, #0a1000 100%)"></div>
+            <div class="announce-overlay" style="background: linear-gradient(90deg, rgba(0,200,100,0.2), transparent)"></div>
+            <div class="announce-content">
+              <div class="announce-tag">
+                <i class="fas fa-users"></i> Plan Famille
+              </div>
+              <h3 class="announce-title">PLAN FAMILLE<br>JUSQU'À 6 PROFILS</h3>
+              <p class="announce-desc">Partagez StreamPass Ultimate avec toute la famille. 6 écrans simultanés pour le prix d'un.</p>
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+                <button class="btn-stream" onclick="document.getElementById('streampass').scrollIntoView({behavior:'smooth'})">
+                  <i class="fas fa-family"></i> Choisir Ultimate
+                </button>
+                <div class="announce-timer">
+                  <i class="fas fa-tag"></i>
+                  Économie jusqu'à 60% / mois
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#announcementsCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#announcementsCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- STREAMPASS SUBSCRIPTION SECTION -->
+<section class="streampass-section" id="streampass">
+  <div class="streampass-bg"></div>
+  <div class="container position-relative">
+    <div class="text-center mb-5">
+      <div class="section-tag justify-content-center">💳 StreamPass</div>
+      <h2 class="section-title">ACCÈS À TOUTES LES<br><span style="color:var(--accent-primary)">PLATEFORMES,</span> UN PRIX</h2>
+      <p class="section-subtitle mx-auto" style="max-width:550px; text-align:center">
+        Fini les abonnements multiples ! StreamPass regroupe toutes vos plateformes favorites dans un seul forfait mensuel.
+      </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Basic Plan -->
+      <div class="col-md-4 reveal reveal-delay-1">
+        <div class="plan-card">
+          <div class="plan-name">BASIC</div>
+          <p class="plan-desc">Idéal pour les petits budgets</p>
+          <div class="plan-price">
+            <span class="price-currency">€</span>
+            <span class="price-amount">9</span>
+            <span class="price-currency">.99</span>
+          </div>
+          <p class="price-period">par mois · sans engagement</p>
+          <p class="price-saving">Économisez 40€/mois vs abonnements séparés</p>
+          <ul class="plan-features">
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              Accès à 5 plateformes
+            </li>
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              2 écrans simultanés
+            </li>
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              Qualité Full HD
+            </li>
+            <li class="plan-feature">
+              <div class="feature-icon no"><i class="fas fa-times"></i></div>
+              <span style="opacity:0.5">Téléchargement hors ligne</span>
+            </li>
+            <li class="plan-feature">
+              <div class="feature-icon no"><i class="fas fa-times"></i></div>
+              <span style="opacity:0.5">Contenu 4K HDR</span>
+            </li>
+          </ul>
+          <button class="btn-stream w-100" id="subscribeBtn-basic" onclick="subscribe('basic')">
+            <i class="fas fa-bolt"></i> Commencer
+          </button>
+          <div class="subscription-status" id="status-basic"></div>
+        </div>
+      </div>
+
+      <!-- Premium Plan (Featured) -->
+      <div class="col-md-4 reveal reveal-delay-2">
+        <div class="plan-card featured">
+          <span class="plan-featured-badge">⭐ Le plus populaire</span>
+          <div class="plan-name" style="color: var(--accent-primary)">STREAMPASS+</div>
+          <p class="plan-desc">Le meilleur rapport qualité/prix</p>
+          <div class="plan-price">
+            <span class="price-currency">€</span>
+            <span class="price-amount">29</span>
+            <span class="price-currency">.99</span>
+          </div>
+          <p class="price-period">par mois · sans engagement</p>
+          <p class="price-saving">🔥 Économisez plus de 80€/mois !</p>
+          <ul class="plan-features">
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              Accès à <strong>toutes les plateformes</strong>
+            </li>
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              4 écrans simultanés
+            </li>
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              Qualité 4K HDR + Dolby Atmos
+            </li>
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              Téléchargement hors ligne
+            </li>
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              Support prioritaire 24/7
+            </li>
+          </ul>
+          <button class="btn-stream w-100" id="subscribeBtn-premium" onclick="subscribe('premium')">
+            <i class="fas fa-bolt"></i> Choisir StreamPass+
+          </button>
+          <div class="subscription-status" id="status-premium"></div>
+        </div>
+      </div>
+
+      <!-- Ultimate Plan -->
+      <div class="col-md-4 reveal reveal-delay-3">
+        <div class="plan-card">
+          <div class="plan-name">ULTIMATE</div>
+          <p class="plan-desc">Pour toute la famille</p>
+          <div class="plan-price">
+            <span class="price-currency">€</span>
+            <span class="price-amount">49</span>
+            <span class="price-currency">.99</span>
+          </div>
+          <p class="price-period">par mois · soit 8,33€/profil</p>
+          <p class="price-saving">Parfait pour 6 personnes</p>
+          <ul class="plan-features">
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              Tout de StreamPass+
+            </li>
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              6 profils + contrôle parental
+            </li>
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              6 écrans simultanés
+            </li>
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              Recommandations IA personnalisées
+            </li>
+            <li class="plan-feature">
+              <div class="feature-icon yes"><i class="fas fa-check"></i></div>
+              Accès anticipé aux nouveautés
+            </li>
+          </ul>
+          <button class="btn-stream w-100" id="subscribeBtn-ultimate" onclick="subscribe('ultimate')">
+            <i class="fas fa-crown"></i> Choisir Ultimate
+          </button>
+          <div class="subscription-status" id="status-ultimate"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Guarantees -->
+    <div class="row g-4 mt-4">
+      <div class="col-6 col-md-3 text-center reveal">
+        <div style="font-size:2rem; margin-bottom:8px">🔒</div>
+        <div style="font-weight:700; font-size:0.9rem">Paiement sécurisé</div>
+        <div style="color:var(--text-muted); font-size:0.8rem">SSL & 3D Secure</div>
+      </div>
+      <div class="col-6 col-md-3 text-center reveal reveal-delay-1">
+        <div style="font-size:2rem; margin-bottom:8px">❌</div>
+        <div style="font-weight:700; font-size:0.9rem">Sans engagement</div>
+        <div style="color:var(--text-muted); font-size:0.8rem">Résiliez à tout moment</div>
+      </div>
+      <div class="col-6 col-md-3 text-center reveal reveal-delay-2">
+        <div style="font-size:2rem; margin-bottom:8px">🔄</div>
+        <div style="font-weight:700; font-size:0.9rem">Essai 14 jours</div>
+        <div style="color:var(--text-muted); font-size:0.8rem">Satisfait ou remboursé</div>
+      </div>
+      <div class="col-6 col-md-3 text-center reveal reveal-delay-3">
+        <div style="font-size:2rem; margin-bottom:8px">🌍</div>
+        <div style="font-weight:700; font-size:0.9rem">Disponible partout</div>
+        <div style="color:var(--text-muted); font-size:0.8rem">TV, mobile, tablette, PC</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand"><span>STREAM</span>PASS</div>
+        <p class="footer-desc">
+          La plateforme qui réunit tous vos services de streaming en un seul endroit. 
+          Simple, rapide, économique.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Navigation</h6>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> À propos</a></li>
+          <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Services</h6>
+        <ul class="footer-links">
+          <li><a href="#streampass"><i class="fas fa-chevron-right"></i> StreamPass Basic</a></li>
+          <li><a href="#streampass"><i class="fas fa-chevron-right"></i> StreamPass+</a></li>
+          <li><a href="#streampass"><i class="fas fa-chevron-right"></i> Ultimate</a></li>
+          <li><a href="#platforms"><i class="fas fa-chevron-right"></i> Plateformes</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading">Newsletter</h6>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
+          Recevez les meilleures offres et actualités streaming directement dans votre boîte mail.
+        </p>
+        <div style="display: flex; gap: 8px;">
+          <input type="email" placeholder="votre@email.com" 
+                 style="flex:1; background:var(--bg-card); border:1px solid var(--border-color); border-radius:8px; padding:12px 16px; color:var(--text-primary); font-family:var(--font-body); outline:none; font-size:0.9rem"
+                 onfocus="this.style.borderColor='var(--accent-primary)'"
+                 onblur="this.style.borderColor='var(--border-color)'">
+          <button class="btn-stream" onclick="showToast('📧 Inscription réussie ! Bienvenue.', 'success')" style="padding:12px 16px; white-space:nowrap">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 StreamPass. Tous droits réservés.</p>
+      <div style="display:flex; gap:20px; flex-wrap:wrap">
+        <a href="#" style="color:var(--text-muted); font-size:0.8rem; text-decoration:none">Confidentialité</a>
+        <a href="#" style="color:var(--text-muted); font-size:0.8rem; text-decoration:none">CGU</a>
+        <a href="#" style="color:var(--text-muted); font-size:0.8rem; text-decoration:none">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="script.js"></script>
+
+</body>
+</html>

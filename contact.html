@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — StreamPass</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-icon">▶</div>
+      <span class="brand-stream">STREAM</span><span class="brand-pass">PASS</span>
+    </a>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button class="btn-theme" onclick="toggleTheme()"><i class="fas fa-sun"></i></button>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <i class="fas fa-bars" style="color:var(--text-primary)"></i>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#platforms"><i class="fas fa-play me-1"></i>Plateformes</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle me-1"></i>À propos</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html"><i class="fas fa-newspaper me-1"></i>Blog</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn-theme d-none d-lg-flex" onclick="toggleTheme()"><i class="fas fa-sun"></i></button>
+        <a href="index.html#streampass" class="btn-subscribe-nav nav-link" id="navSubscribeBtn">
+          <i class="fas fa-bolt"></i> StreamPass
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero" style="padding-bottom:40px">
+  <div class="page-hero-bg"></div>
+  <div class="container position-relative">
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="section-tag">✉️ Parlons-nous</div>
+        <h1 class="section-title" style="font-size:clamp(3rem,6vw,5rem)">
+          CONTACTEZ<br><span style="color:var(--accent-primary)">L'ÉQUIPE</span><br>STREAMPASS
+        </h1>
+        <p style="color:var(--text-secondary); font-size:1.05rem; line-height:1.8; margin-top:16px; max-width:460px">
+          Une question sur votre abonnement ? Un bug à signaler ? Une idée de partenariat ? 
+          Notre équipe répond sous 24h, jours ouvrés.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTACT SECTION -->
+<section style="padding:40px 0 80px">
+  <div class="container">
+    <div class="row g-5">
+      
+      <!-- Form -->
+      <div class="col-lg-7">
+        <div class="contact-form reveal">
+          <div style="margin-bottom:32px">
+            <h2 style="font-family:var(--font-display); font-size:2rem; letter-spacing:1px; margin-bottom:8px">
+              ENVOYER UN MESSAGE
+            </h2>
+            <p style="color:var(--text-secondary); font-size:0.9rem">
+              Tous les champs marqués d'un <span style="color:var(--accent-primary)">*</span> sont obligatoires.
+            </p>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label" for="firstName">Prénom <span style="color:var(--accent-primary)">*</span></label>
+                  <input type="text" id="firstName" name="firstName" class="form-control-custom" 
+                         placeholder="Jean" required minlength="2">
+                  <div class="form-error" id="err-firstName">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label" for="lastName">Nom <span style="color:var(--accent-primary)">*</span></label>
+                  <input type="text" id="lastName" name="lastName" class="form-control-custom"
+                         placeholder="Dupont" required minlength="2">
+                  <div class="form-error" id="err-lastName">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label" for="email">Email <span style="color:var(--accent-primary)">*</span></label>
+                  <input type="email" id="email" name="email" class="form-control-custom"
+                         placeholder="jean@exemple.com" required>
+                  <div class="form-error" id="err-email">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label" for="phone">Téléphone</label>
+                  <input type="tel" id="phone" name="phone" class="form-control-custom"
+                         placeholder="+241 00 00 00 00">
+                  <div class="form-error" id="err-phone">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-group">
+                  <label class="form-label" for="subject">Sujet <span style="color:var(--accent-primary)">*</span></label>
+                  <select id="subject" name="subject" class="form-control-custom" required
+                          style="appearance:none; cursor:pointer;">
+                    <option value="">Sélectionner un sujet...</option>
+                    <option value="abonnement">💳 Problème d'abonnement</option>
+                    <option value="technique">🔧 Problème technique</option>
+                    <option value="partenariat">🤝 Partenariat / Presse</option>
+                    <option value="suggestion">💡 Suggestion d'amélioration</option>
+                    <option value="facturation">🧾 Question de facturation</option>
+                    <option value="autre">💬 Autre</option>
+                  </select>
+                  <div class="form-error" id="err-subject">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-group">
+                  <label class="form-label" for="message">Message <span style="color:var(--accent-primary)">*</span></label>
+                  <textarea id="message" name="message" class="form-control-custom" rows="5"
+                            placeholder="Décrivez votre demande en détail (minimum 20 caractères)..." required></textarea>
+                  <div class="form-error" id="err-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span></span>
+                  </div>
+                  <div style="text-align:right; margin-top:6px; font-size:0.8rem; color:var(--text-muted)" id="charCount">
+                    0 / 500 caractères
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:24px">
+                  <input type="checkbox" id="rgpd" style="margin-top:3px; cursor:pointer; accent-color:var(--accent-primary)" required>
+                  <label for="rgpd" style="font-size:0.85rem; color:var(--text-secondary); cursor:pointer; line-height:1.6">
+                    J'accepte que mes données soient utilisées pour répondre à ma demande, 
+                    conformément à la <a href="#" style="color:var(--accent-primary)">politique de confidentialité</a> de StreamPass.
+                    <span style="color:var(--accent-primary)">*</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-stream" id="submitBtn" style="width:100%; justify-content:center; padding:16px; font-size:1rem">
+              <i class="fas fa-paper-plane"></i> Envoyer le message
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-lg-5">
+        <div class="reveal reveal-delay-1">
+          <div class="section-tag">📍 Nous trouver</div>
+          <h3 class="section-title" style="font-size:2.2rem; margin-bottom:32px">
+            AUTRES MOYENS DE NOUS CONTACTER
+          </h3>
+
+          <div class="contact-info-card">
+            <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-info-title">Email général</div>
+              <div class="contact-info-value">hello@streampass.fr</div>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-info-icon" style="background:rgba(0,212,255,0.1); color:var(--accent-blue)">
+              <i class="fas fa-headset"></i>
+            </div>
+            <div>
+              <div class="contact-info-title">Support client</div>
+              <div class="contact-info-value">support@streampass.fr</div>
+              <div style="color:var(--text-muted); font-size:0.75rem; margin-top:2px">Lun–Ven : 9h–18h</div>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-info-icon" style="background:rgba(255,215,0,0.1); color:var(--accent-gold)">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <div>
+              <div class="contact-info-title">Partenariats & Presse</div>
+              <div class="contact-info-value">partners@streampass.fr</div>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-info-icon" style="background:rgba(16,185,129,0.1); color:#10b981">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <div class="contact-info-title">Siège social</div>
+              <div class="contact-info-value">Okala Première Pompe, 00000 Libreville, Gabon</div>
+            </div>
+          </div>
+
+          <!-- Social -->
+          <div style="margin-top:32px; padding:24px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius)">
+            <h5 style="font-weight:800; margin-bottom:16px; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px">
+              Suivez-nous
+            </h5>
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <a href="#" class="social-link" title="Twitter/X"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook"></i></a>
+              <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="social-link" title="TikTok"><i class="fab fa-tiktok"></i></a>
+              <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Response time indicator -->
+          <div style="margin-top:16px; padding:16px 20px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.2); border-radius:var(--radius); display:flex; align-items:center; gap:12px">
+            <div style="width:10px; height:10px; border-radius:50%; background:#10b981; box-shadow:0 0 0 3px rgba(16,185,129,0.3); flex-shrink:0; animation: pulseGlow 2s infinite"></div>
+            <div>
+              <div style="font-weight:700; font-size:0.9rem; color:#10b981">Support en ligne</div>
+              <div style="color:var(--text-muted); font-size:0.8rem">Temps de réponse moyen : &lt; 2h</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section style="padding:60px 0 80px; background:var(--bg-secondary)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-tag justify-content-center">❓ FAQ</div>
+      <h2 class="section-title">QUESTIONS <span style="color:var(--accent-primary)">FRÉQUENTES</span></h2>
+      <p class="section-subtitle mx-auto text-center">Avant de nous contacter, vérifiez si votre question n'est pas déjà répondue ici.</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Comment fonctionne StreamPass exactement ?</span>
+            <div class="faq-icon"><i class="fas fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            StreamPass est un service d'agrégation qui vous permet d'accéder à toutes les plateformes de streaming partenaires depuis une seule interface unifiée. Vous gérez vos abonnements, vos favoris et votre profil depuis une seule application.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Puis-je annuler mon abonnement à tout moment ?</span>
+            <div class="faq-icon"><i class="fas fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Oui, absolument ! StreamPass est sans engagement. Vous pouvez annuler votre abonnement à tout moment depuis votre espace client ou depuis les paramètres du site. L'accès reste actif jusqu'à la fin de la période payée.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>StreamPass est-il disponible sur tous mes appareils ?</span>
+            <div class="faq-icon"><i class="fas fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Oui ! StreamPass est accessible depuis tous vos appareils : smartphone (iOS & Android), tablette, ordinateur (Windows, Mac, Linux) et TV connectée (Samsung, LG, Android TV, Apple TV). Une seule connexion, partout.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Quelles plateformes sont incluses dans l'abonnement ?</span>
+            <div class="faq-icon"><i class="fas fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Le plan StreamPass+ inclut Netflix, Disney+, Prime Video, Apple TV+, HBO Max, Canal+, Crunchyroll, Paramount+ et bien d'autres. Consultez notre page d'accueil pour voir la liste complète des 18+ plateformes disponibles.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Mes données de paiement sont-elles sécurisées ?</span>
+            <div class="faq-icon"><i class="fas fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Absolument. Toutes les transactions sont sécurisées par SSL et nous utilisons Stripe pour le traitement des paiements, la solution de référence mondiale en matière de sécurité bancaire. Vos données de carte ne sont jamais stockées sur nos serveurs.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Puis-je partager mon abonnement avec ma famille ?</span>
+            <div class="faq-icon"><i class="fas fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Oui, avec le plan Ultimate ! Ce plan inclut jusqu'à 6 profils personnalisés avec contrôle parental et 6 écrans simultanés. Les plans Basic et StreamPass+ sont conçus pour un usage personnel (2 à 4 écrans selon le plan).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Y a-t-il une période d'essai gratuite ?</span>
+            <div class="faq-icon"><i class="fas fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Oui ! Tous nos plans incluent 14 jours d'essai gratuit sans engagement et sans carte de crédit requise. Si vous n'êtes pas satisfait, vous ne payez rien. Simple comme bonjour.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand"><span>STREAM</span>PASS</div>
+        <p class="footer-desc">La plateforme qui réunit tous vos services de streaming en un seul endroit.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Navigation</h6>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> À propos</a></li>
+          <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Support</h6>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Centre d'aide</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Status</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading">Newsletter</h6>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:16px">Restez informé des dernières actualités.</p>
+        <div style="display:flex;gap:8px">
+          <input type="email" placeholder="votre@email.com" style="flex:1;background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:12px 16px;color:var(--text-primary);font-family:var(--font-body);outline:none;font-size:0.9rem">
+          <button class="btn-stream" onclick="showToast('📧 Inscription réussie !','success')" style="padding:12px 16px">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 StreamPass. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+// Character counter for message
+const msgArea = document.getElementById('message');
+const charCount = document.getElementById('charCount');
+if (msgArea && charCount) {
+  msgArea.addEventListener('input', () => {
+    const len = msgArea.value.length;
+    charCount.textContent = `${len} / 500 caractères`;
+    charCount.style.color = len > 400 ? 'var(--accent-primary)' : 'var(--text-muted)';
+    if (len > 500) msgArea.value = msgArea.value.substring(0, 500);
+  });
+}
+
+// Override the validateField to use correct error element IDs
+const originalValidate = window.validateField;
+window.validateField = function(field) {
+  const errEl = document.getElementById('err-' + field.id);
+  let valid = true;
+  let message = '';
+  
+  if (field.required && !field.value.trim() && field.type !== 'checkbox') {
+    valid = false;
+    message = 'Ce champ est obligatoire';
+  } else if (field.type === 'checkbox' && field.required && !field.checked) {
+    valid = false;
+    field.style.outline = '2px solid var(--accent-primary)';
+    return false;
+  } else if (field.type === 'email' && field.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
+    valid = false;
+    message = 'Adresse email invalide';
+  } else if (field.id === 'phone' && field.value && !/^[\+]?[0-9\s\-\(\)]{8,15}$/.test(field.value)) {
+    valid = false;
+    message = 'Numéro invalide';
+  } else if (field.id === 'message' && field.value && field.value.length < 20) {
+    valid = false;
+    message = 'Minimum 20 caractères requis';
+  }
+  
+  field.style.borderColor = !valid ? 'var(--accent-primary)' : (field.value ? '#10b981' : '');
+  
+  if (errEl) {
+    const span = errEl.querySelector('span');
+    if (span) span.textContent = message;
+    errEl.classList.toggle('visible', !valid);
+  }
+  
+  return valid;
+};
+</script>
+</body>
+</html>
